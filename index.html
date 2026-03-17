@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiberhowpsyzlyk kafedrasynyň "Cyber Edu" hepdeligi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+
+:root{
+  --nb:#00d4ff; --eo:#ff6a00; --eo2:#ffaa00;
+  --dark:#020a1a; --white:#e8f4ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#000;display:flex;justify-content:center;font-family:'Exo 2',sans-serif;}
+
+/* ═══ POSTER ═══ */
+.poster{
+  width:900px;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%,   rgba(0,70,160,0.3) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 30% at 85% 80%,   rgba(255,60,0,0.1) 0%,transparent 50%),
+    linear-gradient(180deg,#020a1a 0%,#030d20 50%,#020812 100%);
+}
+
+/* ── Matrix rain canvas ── */
+#matrix{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.16;pointer-events:none;z-index:1;}
+
+/* ── Vignette ── */
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(0,3,12,0.72) 100%);pointer-events:none;z-index:2;}
+
+/* ── Corner brackets ── */
+.cb{position:absolute;width:48px;height:48px;z-index:3;}
+.cb::before,.cb::after{content:'';position:absolute;}
+.cb.tl{top:12px;left:12px}.cb.tl::before{top:0;left:0;width:100%;height:2px;background:var(--nb)}.cb.tl::after{top:0;left:0;width:2px;height:100%;background:var(--nb)}
+.cb.tr{top:12px;right:12px}.cb.tr::before{top:0;right:0;width:100%;height:2px;background:var(--eo)}.cb.tr::after{top:0;right:0;width:2px;height:100%;background:var(--eo)}
+.cb.bl{bottom:12px;left:12px}.cb.bl::before{bottom:0;left:0;width:100%;height:2px;background:var(--nb)}.cb.bl::after{bottom:0;left:0;width:2px;height:100%;background:var(--nb)}
+.cb.br{bottom:12px;right:12px}.cb.br::before{bottom:0;right:0;width:100%;height:2px;background:var(--eo)}.cb.br::after{bottom:0;right:0;width:2px;height:100%;background:var(--eo)}
+.side-l,.side-r{position:absolute;top:80px;bottom:60px;width:2px;background:linear-gradient(180deg,transparent,var(--nb) 25%,var(--eo) 55%,var(--nb) 80%,transparent);opacity:.35;z-index:3;}
+.side-l{left:6px}.side-r{right:6px}
+
+/* ═══ HEADER ═══ */
+.header{position:relative;z-index:5;padding:24px 36px 0;text-align:center;}
+.hbadge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,212,255,.35);border-radius:20px;padding:4px 16px;margin-bottom:10px;background:rgba(0,212,255,.06);}
+.hbadge span{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--nb);opacity:.85;}
+.bdot{width:5px;height:5px;border-radius:50%;background:var(--nb);box-shadow:0 0 7px var(--nb);}
+
+.mtitle{
+  font-family:'Orbitron',sans-serif;font-weight:900;
+  font-size:clamp(18px,3.7vw,33px);
+  line-height:1.08;letter-spacing:2px;white-space:normal;text-align:center;
+  background:linear-gradient(90deg,#fff 0%,var(--nb) 22%,#fff 42%,#00aaff 60%,#fff 75%,var(--eo) 90%,var(--eo2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 22px rgba(0,212,255,.75));
+  margin-bottom:6px;
+}
+.sub{font-family:'Exo 2',sans-serif;font-weight:700;font-size:13px;letter-spacing:6px;color:var(--eo);text-shadow:0 0 14px rgba(255,106,0,.7);margin:9px 0 13px;text-transform:uppercase;}
+.hdiv{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--nb) 15%,var(--eo2) 35%,var(--nb) 50%,var(--eo2) 65%,var(--nb) 85%,transparent);margin-bottom:12px;}
+
+/* ═══ SHIELD ═══ */
+.shield-sec{position:relative;z-index:5;display:flex;justify-content:center;align-items:center;height:240px;margin-bottom:6px;}
+.s-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;border-style:solid;}
+.s-ring.r1{width:248px;height:248px;border:1px solid rgba(0,212,255,.18);}
+.s-ring.r2{width:308px;height:308px;border:1px solid rgba(255,106,0,.12);}
+.s-ring.r3{width:368px;height:368px;border:1px dashed rgba(0,150,255,.07);}
+.shield-svg{width:188px;height:220px;filter:drop-shadow(0 0 24px rgba(0,212,255,.9)) drop-shadow(0 0 50px rgba(0,150,255,.5));z-index:2;position:relative;}
+
+/* ═══ PANELS ═══ */
+.panels-sec{position:relative;z-index:5;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;}
+
+.panel{
+  position:relative;border-radius:8px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(0,26,68,.94) 0%,rgba(0,10,34,.98) 100%);
+  border:1px solid rgba(0,212,255,.38);
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.panel:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(0,212,255,.32),0 0 0 1px rgba(0,212,255,.55);}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--nb),var(--eo));z-index:3;}
+.panel.alt::before{background:linear-gradient(90deg,var(--eo),var(--nb));}
+
+.panel-num{position:absolute;top:7px;right:8px;font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--nb);opacity:.38;letter-spacing:1px;z-index:4;}
+.panel.alt .panel-num{color:var(--eo)}
+
+/* SVG art zone */
+.panel-art{width:100%;height:175px;position:relative;overflow:hidden;background:rgba(0,4,16,1);}
+.panel-art svg{width:100%;height:100%;display:block;}
+
+/* title label */
+.panel-lbl{
+  position:absolute;bottom:0;left:0;right:0;z-index:4;
+  padding:26px 9px 8px;
+  background:linear-gradient(0deg,rgba(0,4,16,.97) 0%,rgba(0,4,16,.72) 55%,transparent 100%);
+  font-family:'Orbitron',sans-serif;font-size:8px;font-weight:700;
+  color:var(--nb);letter-spacing:.3px;line-height:1.25;
+  text-shadow:0 0 7px rgba(0,212,255,.55);
+}
+.panel.alt .panel-lbl{color:var(--eo);text-shadow:0 0 7px rgba(255,106,0,.55);}
+
+/* hover overlay */
+.tap-h{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(0,8,30,.78);opacity:0;transition:opacity .2s;font-family:'Share Tech Mono',monospace;font-size:8.5px;color:var(--nb);letter-spacing:2px;}
+.panel.alt .tap-h{color:var(--eo);}
+.panel:hover .tap-h{opacity:1;}
+
+/* ═══ BOTTOM ═══ */
+.bot-bar{position:relative;z-index:5;margin:0 20px 13px;padding:13px 18px;background:rgba(0,8,26,.72);border:1px solid rgba(0,212,255,.18);border-radius:8px;display:flex;align-items:center;gap:14px;backdrop-filter:blur(4px);}
+.bot-bar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--nb),var(--eo),var(--nb),transparent);}
+.binfo{flex:1;}
+.btitle{font-family:'Orbitron',sans-serif;font-size:10.5px;font-weight:700;color:var(--nb);letter-spacing:1px;margin-bottom:3px;text-shadow:0 0 9px rgba(0,212,255,.45);}
+.bsub{font-size:10px;color:rgba(180,220,255,.58);line-height:1.5;}
+.bsub span{color:rgba(0,212,255,.62);font-family:'Share Tech Mono',monospace;font-size:9px;}
+.ystamp{font-family:'Orbitron',sans-serif;font-size:40px;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,106,0,.42);letter-spacing:2px;flex-shrink:0;}
+.footer{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 24px 16px;}
+.ftag{font-family:'Share Tech Mono',monospace;font-size:8px;color:rgba(0,212,255,.38);letter-spacing:2px;}
+.fdot{width:4px;height:4px;border-radius:50%;background:var(--eo);box-shadow:0 0 5px var(--eo);}
+
+/* ═══ MODAL ═══ */
+.mlov{position:fixed;inset:0;background:rgba(0,4,18,.92);backdrop-filter:blur(10px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .28s;}
+.mlov.on{opacity:1;pointer-events:all;}
+.mbox{width:560px;max-height:88vh;overflow-y:auto;background:linear-gradient(145deg,rgba(0,13,46,.99) 0%,rgba(0,7,24,1) 100%);border-radius:12px;position:relative;border:1px solid rgba(0,212,255,.28);box-shadow:0 0 55px rgba(0,212,255,.18);transform:scale(.88) translateY(30px);transition:transform .35s cubic-bezier(.34,1.56,.64,1);}
+.mlov.on .mbox{transform:scale(1) translateY(0);}
+.mbox.alt{border-color:rgba(255,106,0,.3);box-shadow:0 0 55px rgba(255,106,0,.15);}
+.m-topbar{height:2.5px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,var(--nb),var(--eo));}
+.mbox.alt .m-topbar{background:linear-gradient(90deg,var(--eo),var(--nb));}
+.m-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:5px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:background .18s;z-index:5;}
+.m-close:hover{background:rgba(0,212,255,.1);}
+.m-close svg{width:12px;height:12px;}
+
+/* Modal art */
+.m-art{width:100%;height:148px;overflow:hidden;position:relative;border-bottom:1px solid rgba(0,212,255,.1);}
+.mbox.alt .m-art{border-bottom-color:rgba(255,106,0,.1);}
+.m-art svg{width:100%;height:100%;display:block;}
+.m-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(0,7,24,.95) 100%);pointer-events:none;}
+.m-art-ov{position:absolute;bottom:11px;left:18px;z-index:2;}
+.m-n{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--nb);letter-spacing:3px;opacity:.55;margin-bottom:2px;}
+.mbox.alt .m-n{color:var(--eo);}
+.m-t{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:900;color:var(--nb);text-shadow:0 0 12px rgba(0,212,255,.65);line-height:1.2;}
+.mbox.alt .m-t{color:var(--eo);text-shadow:0 0 12px rgba(255,106,0,.65);}
+.m-s{font-family:'Share Tech Mono',monospace;font-size:8px;color:rgba(0,212,255,.48);letter-spacing:1px;margin-top:2px;}
+
+.m-div{height:1px;margin:0 18px 11px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.28),transparent);}
+.mbox.alt .m-div{background:linear-gradient(90deg,transparent,rgba(255,106,0,.28),transparent);}
+.m-body{padding:0 18px 18px;display:flex;flex-direction:column;gap:9px;}
+
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.m-stat{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.16);border-radius:5px;padding:8px 6px;text-align:center;}
+.mbox.alt .m-stat{background:rgba(255,106,0,.06);border-color:rgba(255,106,0,.16);}
+.m-sv{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;color:var(--nb);text-shadow:0 0 9px rgba(0,212,255,.55);line-height:1;}
+.mbox.alt .m-sv{color:var(--eo);text-shadow:0 0 9px rgba(255,106,0,.55);}
+.m-sl{font-family:'Share Tech Mono',monospace;font-size:6.5px;color:rgba(0,212,255,.42);letter-spacing:1px;margin-top:2px;}
+.mbox.alt .m-sl{color:rgba(255,106,0,.42);}
+
+.m-card{background:rgba(0,10,34,.6);border:1px solid rgba(0,212,255,.13);border-radius:6px;padding:11px 13px;position:relative;overflow:hidden;}
+.mbox.alt .m-card{border-color:rgba(255,106,0,.13);}
+.m-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--nb);box-shadow:0 0 6px var(--nb);}
+.mbox.alt .m-card::before{background:var(--eo);box-shadow:0 0 6px var(--eo);}
+.m-ct{font-family:'Orbitron',sans-serif;font-size:7.5px;font-weight:700;color:var(--nb);letter-spacing:2px;margin-bottom:8px;opacity:.72;}
+.mbox.alt .m-ct{color:var(--eo);}
+.m-row{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;}
+.m-row:last-child{margin-bottom:0;}
+.m-dot{width:3.5px;height:3.5px;border-radius:50%;background:var(--nb);flex-shrink:0;margin-top:6px;box-shadow:0 0 4px var(--nb);}
+.mbox.alt .m-dot{background:var(--eo);box-shadow:0 0 4px var(--eo);}
+.m-txt{font-size:11px;color:rgba(200,228,255,.76);line-height:1.56;font-family:'Exo 2',sans-serif;}
+.m-txt strong{color:var(--white);font-weight:700;}
+.m-txt .hl{color:var(--nb);font-weight:600;}
+.mbox.alt .m-txt .hl{color:var(--eo);}
+
+.m-contact{display:flex;align-items:center;gap:11px;background:rgba(0,207,255,.05);border:1px solid rgba(0,207,255,.2);border-radius:6px;padding:11px 13px;}
+.mbox.alt .m-contact{background:rgba(255,106,0,.05);border-color:rgba(255,106,0,.2);}
+.mc-ico{width:34px;height:34px;border-radius:50%;background:rgba(0,207,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mbox.alt .mc-ico{background:rgba(255,106,0,.08);}
+.mc-lbl{font-family:'Share Tech Mono',monospace;font-size:7px;color:rgba(0,212,255,.5);letter-spacing:2px;margin-bottom:2px;}
+.mbox.alt .mc-lbl{color:rgba(255,106,0,.5);}
+.mc-num{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:700;color:var(--nb);text-shadow:0 0 12px rgba(0,212,255,.65);letter-spacing:1px;}
+.mbox.alt .mc-num{color:var(--eo);text-shadow:0 0 12px rgba(255,106,0,.65);}
+.mc-sub{font-size:8.5px;color:rgba(200,220,255,.38);margin-top:1px;font-family:'Share Tech Mono',monospace;}
+.m-foot{font-family:'Share Tech Mono',monospace;font-size:7px;color:rgba(0,212,255,.28);text-align:center;padding-top:5px;letter-spacing:1px;}
+.mbox::-webkit-scrollbar{width:3px;}
+.mbox::-webkit-scrollbar-thumb{background:rgba(0,212,255,.25);border-radius:2px;}
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <!-- Green matrix rain -->
+  <canvas id="matrix"></canvas>
+  <div class="vig"></div>
+  <div class="side-l"></div><div class="side-r"></div>
+  <div class="cb tl"></div><div class="cb tr"></div>
+  <div class="cb bl"></div><div class="cb br"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="hbadge">
+      <div class="bdot"></div>
+      <span>KIBERHOWPSYZLYK KAFEDRASY · 2026</span>
+      <div class="bdot"></div>
+    </div>
+    <div class="mtitle">Kiberhowpsyzlyk kafedrasynyň<br>"Cyber Edu" hepdeligi</div>
+    <div class="sub">Tehnologiýa &nbsp;◈&nbsp; Esport &nbsp;◈&nbsp; Täzelik &nbsp;◈&nbsp; Bilim</div>
+    <div class="hdiv"></div>
+  </div>
+
+  <!-- SHIELD -->
+  <div class="shield-sec">
+    <div class="s-ring r3"></div>
+    <div class="s-ring r2"></div>
+    <div class="s-ring r1"></div>
+    <svg class="shield-svg" viewBox="0 0 188 220" fill="none">
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="188" y2="220" gradientUnits="userSpaceOnUse">
+          <stop offset="0%"   stop-color="#00d4ff" stop-opacity=".9"/>
+          <stop offset="45%"  stop-color="#0060cc" stop-opacity=".65"/>
+          <stop offset="100%" stop-color="#ff6a00" stop-opacity=".5"/>
+        </linearGradient>
+        <linearGradient id="sf" x1="94" y1="0" x2="94" y2="220" gradientUnits="userSpaceOnUse">
+          <stop offset="0%"   stop-color="rgba(0,90,190,.22)"/>
+          <stop offset="100%" stop-color="rgba(0,28,75,.36)"/>
+        </linearGradient>
+        <radialGradient id="cg" cx="50%" cy="42%" r="44%">
+          <stop offset="0%"   stop-color="#00d4ff" stop-opacity=".38"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <filter id="gf"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <clipPath id="sc"><path d="M94 4 L180 34 L180 118 Q180 190 94 218 Q8 190 8 118 L8 34 Z"/></clipPath>
+      </defs>
+      <path d="M94 4 L180 34 L180 118 Q180 190 94 218 Q8 190 8 118 L8 34 Z" fill="url(#sf)" stroke="url(#sg)" stroke-width="2.2" filter="url(#gf)"/>
+      <path d="M94 4 L180 34 L180 118 Q180 190 94 218 Q8 190 8 118 L8 34 Z" fill="url(#cg)"/>
+      <g clip-path="url(#sc)" stroke="rgba(0,212,255,.22)" stroke-width=".7" fill="none">
+        <line x1="8"   y1="56"  x2="180" y2="56"/>
+        <line x1="8"   y1="84"  x2="180" y2="84"/>
+        <line x1="8"   y1="143" x2="180" y2="143"/>
+        <line x1="8"   y1="170" x2="180" y2="170"/>
+        <line x1="40"  y1="34"  x2="40"  y2="186"/>
+        <line x1="67"  y1="34"  x2="67"  y2="204"/>
+        <line x1="121" y1="34"  x2="121" y2="204"/>
+        <line x1="148" y1="34"  x2="148" y2="186"/>
+        <circle cx="40"  cy="56"  r="2.2" fill="rgba(0,212,255,.48)"/>
+        <circle cx="67"  cy="84"  r="2.2" fill="rgba(0,212,255,.48)"/>
+        <circle cx="121" cy="84"  r="2.2" fill="rgba(0,212,255,.48)"/>
+        <circle cx="148" cy="56"  r="2.2" fill="rgba(0,212,255,.48)"/>
+        <circle cx="40"  cy="143" r="2.2" fill="rgba(255,106,0,.55)"/>
+        <circle cx="148" cy="143" r="2.2" fill="rgba(255,106,0,.55)"/>
+      </g>
+      <!-- lock -->
+      <g filter="url(#gf)">
+        <rect x="69" y="94"  width="50" height="40" rx="6" fill="rgba(0,170,255,.1)"  stroke="#00d4ff" stroke-width="2"/>
+        <path d="M78 94 L78 83 Q78 65 94 65 Q110 65 110 83 L110 94" fill="none" stroke="#00d4ff" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="94" cy="111" r="8"   fill="rgba(0,212,255,.2)"  stroke="#00d4ff" stroke-width="1.6"/>
+        <circle cx="94" cy="111" r="3.5" fill="#00d4ff" opacity=".88"/>
+        <rect x="91.5" y="117" width="5" height="8" rx="2.5" fill="#00d4ff" opacity=".75"/>
+      </g>
+      <circle cx="30"  cy="103" r="2.5" fill="#00d4ff" opacity=".55"/>
+      <circle cx="158" cy="103" r="2.5" fill="#00d4ff" opacity=".55"/>
+      <circle cx="94"  cy="44"  r="2.5" fill="#ff6a00" opacity=".55"/>
+    </svg>
+  </div>
+
+  <!-- PANELS -->
+  <div class="panels-sec" id="pg"></div>
+
+  <!-- BOTTOM -->
+  <div class="bot-bar">
+    <div class="binfo">
+      <div class="btitle">◈ BELLIGE ALYŞ WE HABARLAŞMAK</div>
+      <div class="bsub">
+        Gatnaşmak üçin aşakdaky belgä jaň ediň ýa-da WhatsApp arkaly ýazyň.<br>
+        Ähli çärelere gatnaşmak <strong style="color:rgba(0,255,80,.82)">MUGT!</strong>
+        &nbsp;<span style="letter-spacing:0;font-size:9px">+993&nbsp;63&nbsp;53&nbsp;11&nbsp;10&nbsp;|&nbsp;09:00–18:00</span>
+      </div>
+    </div>
+    <div class="ystamp">2026</div>
+  </div>
+
+  <div class="footer">
+    <span class="ftag">◈ CYBER EDU HEPDELIGI ◈</span>
+    <div class="fdot"></div>
+    <span class="ftag">TEHNOLOGIÝA • ESPORT • BILIM</span>
+    <div class="fdot" style="background:var(--nb);box-shadow:0 0 5px var(--nb)"></div>
+    <span class="ftag">◈ 2026 ◈</span>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mlov" id="mlov" onclick="if(event.target===this)closeModal()">
+  <div class="mbox" id="mbox">
+    <div class="m-topbar"></div>
+    <button class="m-close" onclick="closeModal()">
+      <svg viewBox="0 0 12 12" fill="none">
+        <line x1="2" y1="2" x2="10" y2="10" stroke="rgba(255,255,255,.5)" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="10" y1="2" x2="2" y2="10" stroke="rgba(255,255,255,.5)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="m-art" id="mArt">
+      <div class="m-art-ov">
+        <div class="m-n"  id="mN"></div>
+        <div class="m-t"  id="mT"></div>
+        <div class="m-s"  id="mS"></div>
+      </div>
+    </div>
+    <div class="m-div" style="margin-top:13px"></div>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   PANEL ART — Professional, Институт деrejesi
+   ════════════════════════════════════════ */
+
+/* ── 1. CS:GO — gijeki arena sahna ── */
+function artCSGO(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#03060f"/>
+
+  <!-- arena floor glow -->
+  <ellipse cx="138" cy="175" rx="180" ry="55" fill="rgba(0,100,255,0.12)"/>
+  <ellipse cx="70"  cy="155" rx="80"  ry="28" fill="rgba(255,80,0,0.14)"/>
+
+  <!-- floor grid perspective -->
+  ${Array.from({length:9},(_,i)=>`
+  <line x1="138" y1="118" x2="${i*35}" y2="175"
+    stroke="rgba(0,160,255,0.07)" stroke-width="0.7"/>
+  `).join('')}
+  ${Array.from({length:5},(_,i)=>`
+  <line x1="10" y1="${130+i*9}" x2="266" y2="${130+i*9}"
+    stroke="rgba(0,160,255,${0.04+i*0.01})" stroke-width="0.5"/>
+  `).join('')}
+
+  <!-- ground dark -->
+  <rect x="0" y="128" width="276" height="47" fill="rgba(2,4,12,0.88)"/>
+
+  <!-- smoke clouds -->
+  <ellipse cx="55"  cy="112" rx="52" ry="20" fill="rgba(60,50,35,0.52)"/>
+  <ellipse cx="85"  cy="106" rx="36" ry="15" fill="rgba(50,42,30,0.42)"/>
+  <ellipse cx="35"  cy="120" rx="30" ry="12" fill="rgba(45,36,25,0.48)"/>
+  <ellipse cx="205" cy="114" rx="44" ry="17" fill="rgba(25,32,55,0.42)"/>
+  <ellipse cx="238" cy="108" rx="30" ry="13" fill="rgba(20,28,50,0.38)"/>
+
+  <!-- distant city silhouette -->
+  ${[
+    [100,90,18,38],[120,96,14,32],[136,84,20,44],[158,92,16,36],
+    [175,88,18,40],[194,94,14,34],[208,82,22,46],
+  ].map(([x,y,w,h])=>`
+  <rect x="${x}" y="${y}" width="${w}" height="${h}"
+    fill="rgba(4,8,20,0.88)" stroke="rgba(0,80,160,0.18)" stroke-width="0.5"/>
+  ${Array.from({length:3},(_,i)=>`
+  <rect x="${x+2+i*5}" y="${y+4}" width="3" height="4"
+    fill="rgba(255,200,80,${Math.random()>0.45?0.5:0.07})"/>
+  `).join('')}
+  `).join('')}
+
+  <!-- SNIPER silhouette prone -->
+  <ellipse cx="210" cy="140" rx="50" ry="7" fill="rgba(0,0,0,0.5)"/>
+  <!-- body -->
+  <path d="M163 134 Q185 126 222 128 Q252 128 260 133 L260 142
+           Q242 145 212 146 Q182 148 163 143 Z"
+    fill="rgba(14,19,30,0.96)" stroke="rgba(0,150,220,0.22)" stroke-width="0.8"/>
+  <!-- vest -->
+  <rect x="186" y="126" width="36" height="15" rx="2.5"
+    fill="rgba(18,26,44,0.94)" stroke="rgba(0,160,220,0.28)" stroke-width="0.6"/>
+  <line x1="191" y1="130" x2="217" y2="130" stroke="rgba(0,160,220,0.2)" stroke-width="0.5"/>
+  <rect x="193" y="133" width="13" height="5" rx="1"
+    fill="rgba(0,50,110,0.6)" stroke="rgba(0,160,220,0.22)" stroke-width="0.4"/>
+  <!-- helmet -->
+  <ellipse cx="172" cy="130" rx="13" ry="9"
+    fill="rgba(16,22,36,0.96)" stroke="rgba(0,160,220,0.28)" stroke-width="0.7"/>
+  <path d="M161 128 Q162 120 172 120 Q182 120 183 128"
+    fill="rgba(12,17,30,0.96)" stroke="rgba(0,160,220,0.2)" stroke-width="0.6"/>
+  <path d="M162 130 Q163 125 172 125 Q181 125 182 130"
+    fill="rgba(0,150,220,0.07)" stroke="rgba(0,160,220,0.38)" stroke-width="0.6"/>
+  <!-- AWP rifle -->
+  <rect x="183" y="124" width="70" height="5" rx="2"
+    fill="rgba(14,18,32,0.97)" stroke="rgba(0,180,255,0.5)" stroke-width="0.9"/>
+  <rect x="250" y="125" width="20" height="3" rx="1.5"
+    fill="rgba(10,14,28,0.97)" stroke="rgba(0,180,255,0.38)" stroke-width="0.6"/>
+  <!-- scope -->
+  <rect x="210" y="120" width="26" height="7" rx="2.5"
+    fill="rgba(12,15,28,0.97)" stroke="rgba(0,200,255,0.55)" stroke-width="0.9"/>
+  <circle cx="223" cy="123.5" r="2.6"
+    fill="rgba(0,200,255,0.12)" stroke="rgba(0,200,255,0.65)" stroke-width="0.7"/>
+  <line x1="220.5" y1="123.5" x2="225.5" y2="123.5" stroke="rgba(0,200,255,0.5)" stroke-width="0.5"/>
+  <line x1="223"   y1="121"   x2="223"   y2="126"   stroke="rgba(0,200,255,0.5)" stroke-width="0.5"/>
+  <!-- bipod -->
+  <line x1="200" y1="129" x2="196" y2="138" stroke="rgba(0,160,220,0.4)" stroke-width="0.9"/>
+  <line x1="200" y1="129" x2="204" y2="138" stroke="rgba(0,160,220,0.4)" stroke-width="0.9"/>
+
+  <!-- SCOPE RETICLE top-left -->
+  <circle cx="52" cy="52" r="36" fill="rgba(0,0,0,0.52)" stroke="rgba(0,200,255,0.55)" stroke-width="1"/>
+  <circle cx="52" cy="52" r="30" fill="none" stroke="rgba(0,180,255,0.18)" stroke-width="0.5"/>
+  <line x1="52" y1="18" x2="52" y2="38" stroke="rgba(0,200,255,0.82)" stroke-width="0.9"/>
+  <line x1="52" y1="66" x2="52" y2="86" stroke="rgba(0,200,255,0.82)" stroke-width="0.9"/>
+  <line x1="18" y1="52" x2="38" y2="52" stroke="rgba(0,200,255,0.82)" stroke-width="0.9"/>
+  <line x1="66" y1="52" x2="86" y2="52" stroke="rgba(0,200,255,0.82)" stroke-width="0.9"/>
+  ${Array.from({length:5},(_,i)=>`
+  <circle cx="52" cy="${34+i*9}" r="1" fill="rgba(0,200,255,0.5)"/>
+  <circle cx="${34+i*9}" cy="52" r="1" fill="rgba(0,200,255,0.5)"/>
+  `).join('')}
+  <circle cx="52" cy="52" r="4"
+    fill="rgba(255,50,50,0.15)" stroke="rgba(255,50,50,0.6)" stroke-width="0.8"/>
+  <text x="52" y="90" font-size="5" fill="rgba(0,200,255,0.65)"
+    text-anchor="middle" font-family="Share Tech Mono,monospace">247m ×10</text>
+
+  <!-- HUD strip -->
+  <rect x="160" y="6" width="110" height="20" rx="3"
+    fill="rgba(0,0,0,0.62)" stroke="rgba(0,160,220,0.28)" stroke-width="0.6"/>
+  <text x="215" y="14.5" font-size="5.5" fill="rgba(0,180,255,0.75)"
+    text-anchor="middle" font-family="Share Tech Mono,monospace">CT  9 : 6  T</text>
+  <text x="215" y="22.5" font-size="5"   fill="rgba(255,110,0,0.7)"
+    text-anchor="middle" font-family="Share Tech Mono,monospace">BOMB  1:42</text>
+</svg>`;
+}
+
+/* ── 2. PES — futbol meýdany, stadion çyralary ── */
+function artPES(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#010a04"/>
+
+  <!-- stadium atmosphere -->
+  <ellipse cx="138" cy="175" rx="200" ry="70" fill="rgba(0,200,60,0.18)"/>
+  <ellipse cx="40"  cy="30"  rx="60"  ry="35" fill="rgba(255,255,180,0.12)"/>
+  <ellipse cx="236" cy="30"  rx="60"  ry="35" fill="rgba(255,255,180,0.12)"/>
+
+  <!-- stadium roof arc -->
+  <path d="M-10 0 Q138 52 286 0"
+    fill="rgba(8,14,22,0.5)" stroke="rgba(180,180,160,0.12)" stroke-width="1"/>
+
+  <!-- crowd stands (coloured sections) -->
+  <path d="M0 0 L0 55 Q138 85 276 55 L276 0 Z" fill="rgba(6,12,20,0.7)"/>
+  ${Array.from({length:18},(_,i)=>`
+  <rect x="${i*16}" y="${4+i%3*6}" width="14" height="${18+i%4*4}" rx="1"
+    fill="rgba(${i%4===0?'220,30,30':i%4===1?'255,180,0':i%4===2?'0,80,200':'30,180,60'},0.18)"/>
+  `).join('')}
+
+  <!-- 4 floodlights -->
+  ${[[42,8],[92,4],[184,4],[234,8]].map(([x,y])=>`
+  <line x1="${x}" y1="${y+6}" x2="${x}" y2="${y+30}"
+    stroke="rgba(200,190,150,0.55)" stroke-width="1.4"/>
+  <rect x="${x-6}" y="${y}" width="12" height="7" rx="1.5"
+    fill="rgba(28,28,22,0.92)" stroke="rgba(210,200,150,0.45)" stroke-width="0.8"/>
+  <ellipse cx="${x}" cy="${y+3}" rx="4" ry="2.5"
+    fill="rgba(255,250,200,0.78)"/>
+  `).join('')}
+
+  <!-- PITCH -->
+  <rect x="12" y="58" width="252" height="112" rx="4" fill="rgba(0,75,18,0.5)"/>
+  ${Array.from({length:7},(_,i)=>`
+  <rect x="12" y="${58+i*16}" width="252" height="16" rx="${i===0?'4 4 0 0':i===6?'0 0 4 4':'0'}"
+    fill="rgba(0,${82+i%2*16},${18+i%2*6},${0.4+i%2*0.1})"/>
+  `).join('')}
+
+  <!-- pitch markings white -->
+  <rect x="12" y="58" width="252" height="112" rx="4"
+    fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="1.2"/>
+  <line x1="138" y1="58" x2="138" y2="170"
+    stroke="rgba(255,255,255,0.45)" stroke-width="0.9"/>
+  <circle cx="138" cy="114" r="26"
+    fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="0.9"/>
+  <circle cx="138" cy="114" r="2.5" fill="rgba(255,255,255,0.72)"/>
+  <!-- penalty boxes -->
+  <rect x="12"  y="88"  width="46" height="52"
+    fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+  <rect x="218" y="88"  width="46" height="52"
+    fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+  <rect x="12"  y="99"  width="22" height="30"
+    fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.6"/>
+  <rect x="242" y="99"  width="22" height="30"
+    fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.6"/>
+  <!-- goals -->
+  <rect x="5"   y="102" width="8"  height="24"
+    fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+  <rect x="263" y="102" width="8"  height="24"
+    fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+
+  <!-- FOOTBALL glowing centre -->
+  <circle cx="138" cy="114" r="19"
+    fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+  <polygon points="138,97 145,102 145,111 138,116 131,111 131,102"
+    fill="rgba(18,18,18,0.75)" stroke="rgba(255,255,255,0.48)" stroke-width="0.8"/>
+  <polygon points="138,116 145,111 150,117 148,125 138,129 128,125 126,117 131,111"
+    fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.7"/>
+  <!-- ball glow -->
+  <circle cx="138" cy="114" r="24"
+    fill="none" stroke="rgba(0,255,80,0.3)" stroke-width="4"/>
+  <ellipse cx="132" cy="108" rx="4.5" ry="3"
+    fill="rgba(255,255,255,0.22)" transform="rotate(-22,132,108)"/>
+
+  <!-- PES label -->
+  <rect x="88" y="157" width="100" height="14" rx="4"
+    fill="rgba(0,0,0,0.7)" stroke="rgba(0,255,80,0.42)" stroke-width="0.8"/>
+  <text x="138" y="167" font-size="8" fill="rgba(0,255,80,0.9)"
+    text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="700">PES 2026</text>
+</svg>`;
+}
+
+/* ── 3. Tech — izometrik 3D serwer, kod fony ── */
+function artTech(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#010510"/>
+
+  <!-- matrix code background (sparse, elegant) -->
+  ${Array.from({length:18},(_,i)=>{
+    const x=6+i*15, chars=['0','1','A','F','<','>'];
+    return Array.from({length:10},(_,j)=>{
+      const y=10+j*16, ch=chars[(i+j)%chars.length];
+      const bright=j===2+i%3;
+      return `<text x="${x}" y="${y}" font-size="9"
+        fill="${bright?'rgba(0,255,70,0.75)':`rgba(0,${110+j*10},40,${0.06+j%4*0.03})`}"
+        font-family="Share Tech Mono,monospace">${ch}</text>`;
+    }).join('');
+  }).join('')}
+
+  <!-- overlay to soften matrix -->
+  <rect width="276" height="175" fill="rgba(1,5,16,0.55)"/>
+
+  <!-- glow behind server -->
+  <ellipse cx="150" cy="95" rx="95" ry="75" fill="rgba(0,180,255,0.1)"/>
+
+  <!-- 3D SERVER RACK isometric -->
+  <!-- top face -->
+  <path d="M88 32 L176 32 L202 54 L114 54 Z"
+    fill="rgba(0,25,65,0.97)" stroke="rgba(0,212,255,0.72)" stroke-width="1.1"/>
+  <!-- left face -->
+  <path d="M88 32 L88 140 L114 162 L114 54 Z"
+    fill="rgba(0,12,40,0.97)" stroke="rgba(0,212,255,0.5)" stroke-width="1.1"/>
+  <!-- front face (right) -->
+  <path d="M176 32 L176 140 L202 162 L202 54 Z"
+    fill="rgba(0,18,50,0.97)" stroke="rgba(0,212,255,0.42)" stroke-width="1.1"/>
+  <!-- bottom face -->
+  <path d="M88 140 L176 140 L202 162 L114 162 Z"
+    fill="rgba(0,10,35,0.97)" stroke="rgba(0,212,255,0.55)" stroke-width="1.1"/>
+
+  <!-- server units on front-left face -->
+  ${Array.from({length:7},(_,i)=>{
+    const y=40+i*14;
+    const cols=['0,212,255','0,212,255','255,106,0','0,212,255','0,212,255','0,180,60','0,212,255'];
+    const c=cols[i];
+    return `
+    <path d="M90 ${y} L174 ${y} L200 ${y+11} L116 ${y+11} Z"
+      fill="rgba(0,${15+i%2*8},${42+i%2*12},0.96)"
+      stroke="rgba(${c},${0.25+i%3*0.07})" stroke-width="0.6"/>
+    <ellipse cx="94" cy="${y+5.5}" rx="2.2" ry="1.6"
+      fill="rgba(${c},0.88)"/>
+    <text x="103" y="${y+8}" font-size="4.5"
+      fill="rgba(${c},0.55)" font-family="Share Tech Mono,monospace">SRV-0${i+1}</text>
+    <rect x="138" y="${y+3}" width="${14+i%4*8}" height="4" rx="1"
+      fill="rgba(${c},0.2)"/>
+    `;
+  }).join('')}
+
+  <!-- cable bundle bottom -->
+  ${Array.from({length:5},(_,i)=>`
+  <path d="M${120+i*11} 162 Q${118+i*10} 172 ${114+i*13} 175"
+    fill="none" stroke="rgba(0,${120+i*18},${180+i*10},0.42)"
+    stroke-width="1.4" stroke-linecap="round"/>
+  `).join('')}
+
+  <!-- floating data packets -->
+  ${[[38,28],[248,38],[32,90],[256,80],[40,140],[258,128]].map(([x,y],i)=>`
+  <rect x="${x-9}" y="${y-5}" width="18" height="10" rx="2"
+    fill="rgba(0,200,255,0.07)" stroke="rgba(0,200,255,0.48)" stroke-width="0.7"/>
+  <text x="${x}" y="${y+2.5}" font-size="4" fill="rgba(0,200,255,0.6)"
+    text-anchor="middle" font-family="Share Tech Mono,monospace">PKT</text>
+  <line x1="${x+(i<3?9:-9)}" y1="${y}" x2="${i<3?112:176}" y2="${52+i*14}"
+    stroke="rgba(0,180,255,0.15)" stroke-width="0.6" stroke-dasharray="3,3"/>
+  `).join('')}
+
+  <!-- label -->
+  <rect x="62" y="5" width="152" height="14" rx="3"
+    fill="rgba(0,4,18,0.82)" stroke="rgba(0,200,255,0.32)" stroke-width="0.7"/>
+  <text x="138" y="15" font-size="7" fill="rgba(0,200,255,0.78)"
+    text-anchor="middle" font-family="Share Tech Mono,monospace" letter-spacing="1">KIBERTEH SERGISI</text>
+</svg>`;
+}
+
+/* ── 4. Hyzmat — PCB elektron tagtasy ── */
+function artService(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#050201"/>
+
+  <!-- PCB BOARD -->
+  <rect x="14" y="10" width="248" height="152" rx="5"
+    fill="rgba(2,18,6,0.97)" stroke="rgba(255,106,0,0.55)" stroke-width="1.4"/>
+  <rect x="16" y="12" width="244" height="148" rx="4"
+    fill="rgba(1,28,8,0.65)"/>
+
+  <!-- horizontal traces -->
+  ${Array.from({length:16},(_,i)=>{
+    const y=18+i*9, x1=18+i%4*14, x2=x1+28+(i*22)%75;
+    const c=i%3===0?'255,106,0':i%3===1?'0,212,255':'0,190,50';
+    return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"
+      stroke="rgba(${c},0.55)" stroke-width="${0.75+i%3*0.18}"/>`;
+  }).join('')}
+
+  <!-- vertical traces -->
+  ${Array.from({length:12},(_,i)=>{
+    const x=22+i*20, y1=14+i%3*12, y2=y1+22+(i*28)%50;
+    const c=i%3===0?'0,212,255':i%3===1?'255,106,0':'0,175,45';
+    return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"
+      stroke="rgba(${c},0.45)" stroke-width="${0.68+i%2*0.18}"/>`;
+  }).join('')}
+
+  <!-- IC chips -->
+  ${[
+    [54,44,42,24,'0,212,255'],[134,30,50,20,'255,106,0'],[212,44,36,24,'0,212,255'],
+    [70,100,44,28,'0,190,50'],[164,88,48,28,'255,106,0'],[228,96,32,24,'0,212,255'],
+    [36,130,36,22,'0,190,50'],[120,126,44,24,'0,212,255'],[202,132,40,22,'255,106,0'],
+  ].map(([x,y,w,h,c])=>`
+  <rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="2.5"
+    fill="rgba(6,10,18,0.97)" stroke="rgba(${c},0.68)" stroke-width="1"/>
+  ${Array.from({length:Math.floor(h/7)},(_,i)=>`
+  <rect x="${x-w/2-4}" y="${y-h/2+4+i*7}" width="4" height="2.5" rx="0.5"
+    fill="rgba(${c},0.48)"/>
+  <rect x="${x+w/2}"   y="${y-h/2+4+i*7}" width="4" height="2.5" rx="0.5"
+    fill="rgba(${c},0.48)"/>
+  `).join('')}
+  <text x="${x}" y="${y+2.5}" font-size="4.5"
+    fill="rgba(${c},0.7)" text-anchor="middle"
+    font-family="Share Tech Mono,monospace">IC</text>
+  `).join('')}
+
+  <!-- via holes -->
+  ${Array.from({length:28},(_,i)=>`
+  <circle cx="${24+i%7*34}" cy="${26+Math.floor(i/7)*36}" r="2.2"
+    fill="rgba(0,0,0,0.9)" stroke="rgba(255,${90+i%4*32},0,0.52)" stroke-width="0.8"/>
+  <circle cx="${24+i%7*34}" cy="${26+Math.floor(i/7)*36}" r="0.8"
+    fill="rgba(255,${90+i%4*32},0,0.38)"/>
+  `).join('')}
+
+  <!-- capacitors -->
+  ${[[84,68],[172,62],[98,150],[198,144]].map(([x,y],i)=>`
+  <rect x="${x-4}" y="${y-9}" width="8" height="18" rx="4"
+    fill="rgba(10,16,10,0.96)" stroke="rgba(${i%2===0?'0,190,50':'255,106,0'},0.65)"
+    stroke-width="0.9"/>
+  <text x="${x+7}" y="${y+2}" font-size="3.5"
+    fill="rgba(${i%2===0?'0,190,50':'255,106,0'},0.52)"
+    font-family="Share Tech Mono,monospace">47μF</text>
+  `).join('')}
+
+  <!-- active power trace orange -->
+  <polyline points="16,88 58,88 58,68 142,68 142,42 182,42 182,88 260,88"
+    fill="none" stroke="rgba(255,106,0,0.72)" stroke-width="1.4"/>
+  <polyline points="16,88 58,88 58,68 142,68 142,42 182,42 182,88 260,88"
+    fill="none" stroke="rgba(255,150,0,0.22)" stroke-width="4"/>
+
+  <!-- active data trace blue -->
+  <polyline points="16,122 52,122 52,150 92,150 92,132 162,132 162,122 260,122"
+    fill="none" stroke="rgba(0,212,255,0.65)" stroke-width="1.2"/>
+  <polyline points="16,122 52,122 52,150 92,150 92,132 162,132 162,122 260,122"
+    fill="none" stroke="rgba(0,212,255,0.16)" stroke-width="4"/>
+
+  <!-- FREE label -->
+  <rect x="102" y="156" width="72" height="18" rx="3"
+    fill="rgba(0,255,80,0.07)" stroke="rgba(0,255,80,0.52)" stroke-width="1"/>
+  <text x="138" y="168" font-size="9.5"
+    fill="rgba(0,255,80,0.9)" text-anchor="middle"
+    font-family="Orbitron,sans-serif" font-weight="900">FREE</text>
+</svg>`;
+}
+
+/* ── 5. Quiz — beýniniň içi, ABCD ── */
+function artQuiz(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#010612"/>
+
+  <!-- glow -->
+  <ellipse cx="138" cy="72" rx="90" ry="68" fill="rgba(0,180,255,0.14)"/>
+  <ellipse cx="138" cy="72" rx="52" ry="40" fill="rgba(0,200,255,0.1)"/>
+
+  <!-- BRAIN -->
+  <path d="M80 76 Q82 44 100 50 Q106 30 120 46
+    Q128 26 138 46 Q148 26 156 46
+    Q170 30 176 50 Q194 44 196 76
+    Q204 100 186 114 Q170 128 138 126
+    Q106 128 90 114 Q72 100 80 76Z"
+    fill="rgba(0,120,200,0.07)" stroke="rgba(0,200,255,0.62)" stroke-width="1.7"/>
+
+  <!-- hemisphere divide -->
+  <line x1="138" y1="48" x2="138" y2="126"
+    stroke="rgba(0,180,255,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+  <!-- left folds -->
+  <path d="M84 78 Q90 60 104 62 Q110 48 122 56"
+    fill="none" stroke="rgba(0,180,255,0.26)" stroke-width="1"/>
+  <path d="M80 94 Q90 86 104 88 Q112 82 122 86"
+    fill="none" stroke="rgba(0,180,255,0.2)" stroke-width="0.9"/>
+  <path d="M84 110 Q96 102 110 104 Q118 98 128 102"
+    fill="none" stroke="rgba(0,180,255,0.16)" stroke-width="0.8"/>
+
+  <!-- right folds -->
+  <path d="M192 78 Q186 60 172 62 Q166 48 154 56"
+    fill="none" stroke="rgba(0,180,255,0.26)" stroke-width="1"/>
+  <path d="M196 94 Q186 86 172 88 Q164 82 154 86"
+    fill="none" stroke="rgba(0,180,255,0.2)" stroke-width="0.9"/>
+  <path d="M192 110 Q180 102 166 104 Q158 98 148 102"
+    fill="none" stroke="rgba(0,180,255,0.16)" stroke-width="0.8"/>
+
+  <!-- GIANT ? -->
+  <text x="138" y="106" font-size="74" fill="transparent"
+    text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900"
+    stroke="rgba(0,220,255,0.92)" stroke-width="1.8">?</text>
+  <text x="138" y="106" font-size="74"
+    fill="rgba(0,220,255,0.07)" text-anchor="middle"
+    font-family="Orbitron,sans-serif" font-weight="900">?</text>
+
+  <!-- neuron nodes -->
+  ${[[82,76],[194,76],[86,110],[190,110],[104,50],[172,50],[122,36],[154,36],[138,28]].map(([x,y],i)=>`
+  <circle cx="${x}" cy="${y}" r="${3.2+i%3*0.5}"
+    fill="rgba(0,200,255,0.16)" stroke="rgba(0,200,255,0.62)" stroke-width="0.9"/>
+  <circle cx="${x}" cy="${y}" r="1.4" fill="rgba(0,200,255,0.68)"/>
+  `).join('')}
+
+  <!-- ANSWER CARDS A B C D -->
+  ${[
+    [10,132,'A','0,212,255'],
+    [80,132,'B','255,106,0'],
+    [150,132,'C','0,212,255'],
+    [220,132,'D','255,106,0'],
+  ].map(([x,y,lbl,c])=>`
+  <rect x="${x}" y="${y}" width="58" height="36" rx="4"
+    fill="rgba(0,6,24,0.9)" stroke="rgba(${c},0.52)" stroke-width="1"/>
+  <rect x="${x}" y="${y}" width="16" height="36"
+    rx="4 0 0 4" fill="rgba(${c},0.14)"/>
+  <text x="${x+8}" y="${y+23}" font-size="14"
+    fill="rgba(${c},0.9)" text-anchor="middle"
+    font-family="Orbitron,sans-serif" font-weight="900">${lbl}</text>
+  <rect x="${x+21}" y="${y+9}"  width="${22+(lbl==='A'?10:lbl==='B'?4:lbl==='C'?16:2)}" height="4" rx="1.5" fill="rgba(${c},0.3)"/>
+  <rect x="${x+21}" y="${y+17}" width="${14+(lbl==='A'?4:lbl==='B'?12:lbl==='C'?6:16)}" height="4" rx="1.5" fill="rgba(${c},0.18)"/>
+  `).join('')}
+
+  <!-- timer -->
+  <rect x="10" y="170" width="256" height="5" rx="2" fill="rgba(0,0,0,0.6)"/>
+  <rect x="10" y="170" width="168" height="5" rx="2" fill="rgba(0,200,255,0.58)"/>
+</svg>`;
+}
+
+/* ── 6. AI — newron ulgamy, kosmos fony ── */
+function artAI(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#020108"/>
+
+  <!-- stars -->
+  ${Array.from({length:60},(_,i)=>`
+  <circle cx="${3+i*4.5}" cy="${2+(i*19)%172}" r="${0.45+i%3*0.35}"
+    fill="rgba(255,255,255,${0.12+i%5*0.09})"/>
+  `).join('')}
+
+  <!-- nebula wisps -->
+  <ellipse cx="55"  cy="38" rx="58" ry="22" fill="rgba(60,0,140,0.08)"/>
+  <ellipse cx="222" cy="55" rx="52" ry="20" fill="rgba(0,50,180,0.08)"/>
+  <ellipse cx="138" cy="135" rx="85" ry="28" fill="rgba(180,40,0,0.07)"/>
+
+  <!-- NEURAL NETWORK — 4 layers, clean -->
+
+  <!-- L1 input: 4 nodes -->
+  ${[28,56,84,112].map((y,i)=>`
+  <circle cx="26" cy="${y}" r="7"
+    fill="rgba(0,200,255,0.15)" stroke="rgba(0,200,255,0.72)" stroke-width="1.2"/>
+  <circle cx="26" cy="${y}" r="2.5" fill="rgba(0,200,255,0.75)"/>
+  <text x="4" y="${y+3.5}" font-size="4.5"
+    fill="rgba(0,170,255,0.55)" font-family="Share Tech Mono,monospace">x${i+1}</text>
+  `).join('')}
+
+  <!-- L2: 5 nodes -->
+  ${[20,44,68,92,116].map((y)=>`
+  <circle cx="90" cy="${y}" r="7.5"
+    fill="rgba(255,100,0,0.14)" stroke="rgba(255,100,0,0.68)" stroke-width="1.2"/>
+  <circle cx="90" cy="${y}" r="2.8" fill="rgba(255,100,0,0.7)"/>
+  `).join('')}
+
+  <!-- L3: 5 nodes -->
+  ${[20,44,68,92,116].map((y)=>`
+  <circle cx="170" cy="${y}" r="7.5"
+    fill="rgba(0,200,255,0.14)" stroke="rgba(0,200,255,0.68)" stroke-width="1.2"/>
+  <circle cx="170" cy="${y}" r="2.8" fill="rgba(0,200,255,0.7)"/>
+  `).join('')}
+
+  <!-- L4 output: 3 nodes -->
+  ${[32,68,104].map((y,i)=>`
+  <circle cx="248" cy="${y}" r="9"
+    fill="rgba(255,100,0,0.18)" stroke="rgba(255,100,0,0.75)" stroke-width="1.4"/>
+  <circle cx="248" cy="${y}" r="3.5" fill="rgba(255,120,0,0.72)"/>
+  `).join('')}
+  <text x="262" y="36"  font-size="4.5" fill="rgba(255,120,0,0.65)" font-family="Share Tech Mono,monospace">IMG</text>
+  <text x="262" y="72"  font-size="4.5" fill="rgba(255,120,0,0.65)" font-family="Share Tech Mono,monospace">TXT</text>
+  <text x="262" y="108" font-size="4.5" fill="rgba(255,120,0,0.65)" font-family="Share Tech Mono,monospace">VID</text>
+
+  <!-- connections L1→L2 -->
+  ${[28,56,84,112].flatMap(y1=>
+    [20,44,68,92,116].map((y2,j)=>`
+    <line x1="33" y1="${y1}" x2="82" y2="${y2}"
+      stroke="rgba(${j%2===0?'0,170,255':'255,80,0'},0.09)" stroke-width="0.55"/>
+    `)
+  ).join('')}
+
+  <!-- connections L2→L3 -->
+  ${[20,44,68,92,116].flatMap(y1=>
+    [20,44,68,92,116].map((y2,j)=>`
+    <line x1="97" y1="${y1}" x2="162" y2="${y2}"
+      stroke="rgba(${j%2===0?'0,170,255':'255,80,0'},0.07)" stroke-width="0.5"/>
+    `)
+  ).join('')}
+
+  <!-- connections L3→L4 -->
+  ${[20,44,68,92,116].flatMap(y1=>
+    [32,68,104].map((y2,j)=>`
+    <line x1="177" y1="${y1}" x2="239" y2="${y2}"
+      stroke="rgba(${j%2===0?'0,170,255':'255,80,0'},0.12)" stroke-width="0.65"/>
+    `)
+  ).join('')}
+
+  <!-- highlighted active path -->
+  <line x1="33" y1="56" x2="82" y2="68" stroke="rgba(255,160,0,0.62)" stroke-width="1.4"/>
+  <line x1="97" y1="68" x2="162" y2="68" stroke="rgba(255,160,0,0.62)" stroke-width="1.4"/>
+  <line x1="177" y1="68" x2="239" y2="68" stroke="rgba(255,160,0,0.62)" stroke-width="1.4"/>
+  <circle cx="60"  cy="62" r="3" fill="rgba(255,210,0,0.88)"/>
+  <circle cx="130" cy="68" r="3" fill="rgba(255,210,0,0.88)"/>
+  <circle cx="210" cy="68" r="3" fill="rgba(255,210,0,0.88)"/>
+
+  <!-- EMELI AÑ label -->
+  <rect x="90" y="130" width="96" height="22" rx="5"
+    fill="rgba(0,0,0,0.62)" stroke="rgba(255,100,0,0.45)" stroke-width="1"/>
+  <text x="138" y="145" font-size="13" fill="transparent"
+    text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900"
+    stroke="rgba(255,100,0,0.9)" stroke-width="1.3">EMELI AŇ</text>
+
+  <!-- accuracy -->
+  <rect x="90" y="154" width="96" height="14" rx="3"
+    fill="rgba(0,0,0,0.5)" stroke="rgba(0,190,255,0.28)" stroke-width="0.7"/>
+  <text x="138" y="164" font-size="6.5" fill="rgba(0,190,255,0.7)"
+    text-anchor="middle" font-family="Share Tech Mono,monospace">ACCURACY: 97.4%</text>
+</svg>`;
+}
+
+
+/* ── Kibersport — CS:GO + PES ── */
+function artKIBERSPORT(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#020510"/>
+  <ellipse cx="80"  cy="100" rx="80" ry="50" fill="rgba(255,80,0,0.08)"/>
+  <ellipse cx="196" cy="95"  rx="80" ry="50" fill="rgba(0,100,255,0.1)"/>
+  <!-- CS:GO monitor (left) -->
+  <rect x="4" y="10" width="120" height="86" rx="4" fill="rgba(0,8,28,0.97)" stroke="#00d4ff" stroke-width="1.2"/>
+  <rect x="6" y="12" width="116" height="82" fill="rgba(0,212,255,0.03)"/>
+  <rect x="6" y="12" width="116" height="8" rx="2" fill="rgba(0,212,255,0.07)"/>
+  <circle cx="12" cy="16" r="2" fill="#ff4444"/>
+  <circle cx="18" cy="16" r="2" fill="#ffaa00"/>
+  <circle cx="24" cy="16" r="2" fill="#00cc44"/>
+  <text x="64" y="20" font-size="5" fill="rgba(0,212,255,0.65)" text-anchor="middle" font-family="Share Tech Mono,monospace">CS:GO  9:6</text>
+  <!-- crosshair -->
+  <circle cx="64" cy="57" r="16" fill="none" stroke="rgba(255,50,50,0.45)" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <circle cx="64" cy="57" r="4"  fill="none" stroke="rgba(255,60,60,0.85)" stroke-width="1.2"/>
+  <circle cx="64" cy="57" r="1.5" fill="rgba(255,60,60,0.9)"/>
+  <line x1="64" y1="39" x2="64" y2="49" stroke="rgba(255,60,60,0.75)" stroke-width="1.2"/>
+  <line x1="64" y1="65" x2="64" y2="75" stroke="rgba(255,60,60,0.75)" stroke-width="1.2"/>
+  <line x1="46" y1="57" x2="56" y2="57" stroke="rgba(255,60,60,0.75)" stroke-width="1.2"/>
+  <line x1="72" y1="57" x2="82" y2="57" stroke="rgba(255,60,60,0.75)" stroke-width="1.2"/>
+  <rect x="35" y="20" width="30" height="6" rx="1.5" fill="rgba(0,200,50,0.2)" stroke="rgba(0,255,60,0.35)" stroke-width="0.5"/>
+  <rect x="35" y="20" width="20" height="6" rx="1.5" fill="rgba(0,255,60,0.28)"/>
+  <text x="37" y="25" font-size="4.5" fill="rgba(0,255,60,0.85)" font-family="Share Tech Mono,monospace">HP 64%</text>
+  <!-- monitor stand -->
+  <rect x="57" y="96" width="14" height="6" fill="rgba(0,18,50,0.9)" stroke="#00d4ff" stroke-width="0.6"/>
+  <rect x="46" y="102" width="36" height="3.5" rx="1.5" fill="rgba(0,18,50,0.9)" stroke="#00d4ff" stroke-width="0.6"/>
+  <!-- VS divider -->
+  <text x="138" y="62" font-size="14" fill="rgba(255,255,255,0.55)" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900">VS</text>
+  <line x1="127" y1="55" x2="127" y2="70" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/>
+  <line x1="149" y1="55" x2="149" y2="70" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/>
+  <!-- PS5 controller (right) -->
+  <path d="M162 82 Q156 79 154 74 L154 70 Q154 66 158 66 L164 66 L164 82 Z" fill="rgba(8,10,22,0.97)" stroke="rgba(255,106,0,0.55)" stroke-width="1"/>
+  <path d="M234 82 Q240 79 242 74 L242 70 Q242 66 238 66 L232 66 L232 82 Z" fill="rgba(8,10,22,0.97)" stroke="rgba(255,106,0,0.55)" stroke-width="1"/>
+  <path d="M164 66 Q198 59 232 66 L232 82 Q198 89 164 82 Z" fill="rgba(8,10,22,0.98)" stroke="rgba(255,106,0,0.5)" stroke-width="1"/>
+  <circle cx="223" cy="70" r="3.5" fill="rgba(255,80,80,0.85)"/>
+  <circle cx="229" cy="75" r="3.5" fill="rgba(0,160,255,0.85)"/>
+  <circle cx="223" cy="80" r="3.5" fill="rgba(0,255,80,0.85)"/>
+  <circle cx="217" cy="75" r="3.5" fill="rgba(255,200,0,0.85)"/>
+  <rect x="172" y="72" width="4" height="9" rx="1.5" fill="rgba(0,212,255,0.4)" stroke="rgba(0,212,255,0.55)" stroke-width="0.5"/>
+  <rect x="169" y="75" width="10" height="4" rx="1.5" fill="rgba(0,212,255,0.4)" stroke="rgba(0,212,255,0.55)" stroke-width="0.5"/>
+  <circle cx="180" cy="83" r="6" fill="rgba(4,6,18,0.95)" stroke="rgba(255,106,0,0.45)" stroke-width="0.9"/>
+  <circle cx="180" cy="83" r="2.5" fill="rgba(255,106,0,0.25)"/>
+  <circle cx="218" cy="83" r="6" fill="rgba(4,6,18,0.95)" stroke="rgba(255,106,0,0.45)" stroke-width="0.9"/>
+  <circle cx="218" cy="83" r="2.5" fill="rgba(255,106,0,0.25)"/>
+  <rect x="191" y="65" width="16" height="10" rx="3" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.38)" stroke-width="0.8"/>
+  <path d="M177 91 Q198 96 220 91" fill="none" stroke="rgba(0,212,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- keyboard -->
+  <rect x="4" y="112" width="268" height="16" rx="3" fill="rgba(0,6,20,0.97)" stroke="#00d4ff" stroke-width="0.9"/>
+  ${Array.from({length:10},(_,i)=>`<rect x="${8+i*26}" y="115" width="22" height="10" rx="1.5" fill="rgba(${i%2===0?'0,212,255':'255,80,0'},0.12)" stroke="rgba(${i%2===0?'0,212,255':'255,80,0'},0.3)" stroke-width="0.5"/>`).join('')}
+  <!-- labels -->
+  <rect x="4" y="134" width="130" height="14" rx="3" fill="rgba(0,0,0,0.55)" stroke="rgba(0,212,255,0.35)" stroke-width="0.7"/>
+  <text x="69" y="144" font-size="7" fill="rgba(0,212,255,0.85)" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="700">CS:GO TURNIRI</text>
+  <rect x="142" y="134" width="130" height="14" rx="3" fill="rgba(0,0,0,0.55)" stroke="rgba(255,106,0,0.35)" stroke-width="0.7"/>
+  <text x="207" y="144" font-size="7" fill="rgba(255,106,0,0.85)" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="700">PES FUTBOL</text>
+  <text x="138" y="162" font-size="6.5" fill="rgba(255,255,255,0.4)" text-anchor="middle" font-family="Share Tech Mono,monospace">28.03.2026 · M.Berdýew · M.Annaýew</text>
+</svg>`;
+}
+
+/* ── Göçme okuw sapagy ── */
+function artTEJRIBE(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#010a04"/>
+  <!-- asman -->
+  <rect width="276" height="95" fill="rgba(0,20,60,0.5)"/>
+  <!-- ýol -->
+  <rect x="0" y="130" width="276" height="22" fill="rgba(12,12,18,0.85)"/>
+  ${Array.from({length:8},(_,i)=>`<rect x="${i*36+6}" y="139" width="22" height="3" rx="1.5" fill="rgba(255,255,255,0.22)"/>`).join('')}
+  <!-- otlak -->
+  <rect x="0" y="152" width="276" height="23" fill="rgba(0,38,10,0.6)"/>
+  <!-- Olimpiýa stadion (sag) -->
+  <path d="M158 130 Q160 80 200 68 Q240 80 242 130 Z" fill="rgba(0,35,90,0.65)" stroke="rgba(0,180,255,0.42)" stroke-width="1.1"/>
+  <path d="M166 130 Q168 88 200 78 Q232 88 234 130 Z" fill="rgba(0,20,60,0.75)" stroke="rgba(0,150,210,0.28)" stroke-width="0.7"/>
+  <path d="M160 92 Q200 52 240 92" fill="none" stroke="rgba(0,212,255,0.52)" stroke-width="1.5"/>
+  ${Array.from({length:5},(_,i)=>`<rect x="${170+i*14}" y="102" width="9" height="14" rx="1" fill="rgba(0,212,255,0.16)" stroke="rgba(0,212,255,0.28)" stroke-width="0.5"/>`).join('')}
+  <line x1="200" y1="52" x2="200" y2="34" stroke="rgba(200,180,0,0.6)" stroke-width="1.2"/>
+  <polygon points="200,34 217,40 200,46" fill="rgba(0,160,255,0.72)"/>
+  <!-- awtobus -->
+  <rect x="18" y="94" width="122" height="44" rx="6" fill="rgba(0,18,55,0.96)" stroke="rgba(0,212,255,0.62)" stroke-width="1.4"/>
+  <!-- awtobus penjireleri -->
+  ${Array.from({length:5},(_,i)=>`<rect x="${24+i*22}" y="100" width="15" height="20" rx="2" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.38)" stroke-width="0.7"/>`).join('')}
+  <!-- talyp başlary penjireden -->
+  ${Array.from({length:5},(_,i)=>`<circle cx="${31+i*22}" cy="108" r="4.5" fill="rgba(200,175,145,0.62)"/>`).join('')}
+  <!-- awtobus gapysy -->
+  <rect x="128" y="100" width="6" height="30" rx="1.5" fill="rgba(0,12,40,0.9)" stroke="rgba(0,212,255,0.38)" stroke-width="0.6"/>
+  <!-- tekerler -->
+  <circle cx="48"  cy="140" r="9" fill="rgba(8,8,14,0.96)" stroke="rgba(0,212,255,0.42)" stroke-width="1.2"/>
+  <circle cx="48"  cy="140" r="4" fill="rgba(0,212,255,0.18)"/>
+  <circle cx="112" cy="140" r="9" fill="rgba(8,8,14,0.96)" stroke="rgba(0,212,255,0.42)" stroke-width="1.2"/>
+  <circle cx="112" cy="140" r="4" fill="rgba(0,212,255,0.18)"/>
+  <!-- yşyk -->
+  <ellipse cx="20" cy="113" rx="4" ry="6" fill="rgba(255,230,100,0.55)"/>
+  <!-- talyp topary (çep) -->
+  ${[8,20,32,44,56].map((x,i)=>`
+  <circle cx="${x}" cy="${76+i%2*5}" r="5.5" fill="rgba(${i%2===0?'0,180,255':'255,106,0'},0.28)" stroke="${i%2===0?'#00d4ff':'#ff6a00'}" stroke-width="0.8"/>
+  <rect x="${x-5}" y="${82+i%2*5}" width="10" height="14" rx="2" fill="rgba(${i%2===0?'0,35,90':'50,18,0'},0.7)" stroke="${i%2===0?'rgba(0,212,255,0.32)':'rgba(255,106,0,0.32)'}" stroke-width="0.6"/>
+  `).join('')}
+  <!-- ok -->
+  <path d="M62 88 L80 100" stroke="rgba(0,255,80,0.48)" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <polygon points="80,96 80,104 86,100" fill="rgba(0,255,80,0.5)"/>
+
+  <!-- Olimpiýa bellik -->
+  <rect x="148" y="156" width="124" height="15" rx="4" fill="rgba(255,106,0,0.1)" stroke="rgba(255,106,0,0.38)" stroke-width="0.8"/>
+  <text x="210" y="167" font-size="6" fill="rgba(255,106,0,0.88)" text-anchor="middle" font-family="Share Tech Mono,monospace">OLIMPIÝA ŞÄHERJIGI</text>
+  <text x="138" y="12" font-size="7" fill="rgba(0,212,255,0.62)" text-anchor="middle" font-family="Share Tech Mono,monospace">26.03.2026</text>
+</svg>`;
+}
+
+
+/* ── AI-Generation Cyberhacker — terminal, kod, haker ── */
+function artHACKER(){
+  return `<svg viewBox="0 0 276 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="276" height="175" fill="#000d00"/>
+  <!-- matrix background columns -->
+  ${Array.from({length:20},(_,i)=>{
+    const x=4+i*14;
+    const chars=['0','1','A','F','<','>','#','@','%'];
+    return Array.from({length:10},(_,j)=>{
+      const y=8+j*16;
+      const bright=j===2+i%3;
+      return `<text x="${x}" y="${y}" font-size="10" fill="${bright?'rgba(0,255,60,0.88)':`rgba(0,${90+j*12},20,${0.08+j%3*0.04})`}" font-family="Share Tech Mono,monospace">${chars[(i+j)%chars.length]}</text>`;
+    }).join('');
+  }).join('')}
+  <!-- dark overlay -->
+  <rect width="276" height="175" fill="rgba(0,8,0,0.55)"/>
+  <!-- TERMINAL WINDOW -->
+  <rect x="18" y="12" width="240" height="130" rx="5" fill="rgba(0,10,4,0.95)" stroke="rgba(0,255,60,0.55)" stroke-width="1.3"/>
+  <!-- terminal header -->
+  <rect x="18" y="12" width="240" height="12" rx="4 4 0 0" fill="rgba(0,40,10,0.9)"/>
+  <circle cx="26" cy="18" r="2.5" fill="#ff5555"/>
+  <circle cx="34" cy="18" r="2.5" fill="#ffaa00"/>
+  <circle cx="42" cy="18" r="2.5" fill="#00cc44"/>
+  <text x="138" y="21" font-size="5.5" fill="rgba(0,255,60,0.6)" text-anchor="middle" font-family="Share Tech Mono,monospace">root@cyberhacker:~#</text>
+  <!-- terminal code lines -->
+  <text x="24" y="36"  font-size="7" fill="rgba(0,255,60,0.9)"  font-family="Share Tech Mono,monospace">$ nmap -sV --script vuln 192.168.1.1</text>
+  <text x="24" y="50"  font-size="7" fill="rgba(0,200,40,0.65)" font-family="Share Tech Mono,monospace">Starting Nmap 7.94 ...</text>
+  <text x="24" y="64"  font-size="7" fill="rgba(255,200,0,0.7)"  font-family="Share Tech Mono,monospace">PORT   STATE SERVICE   VERSION</text>
+  <text x="24" y="78"  font-size="7" fill="rgba(0,255,60,0.8)"  font-family="Share Tech Mono,monospace">22/tcp open  ssh       OpenSSH 8.9</text>
+  <text x="24" y="92"  font-size="7" fill="rgba(255,80,80,0.75)" font-family="Share Tech Mono,monospace">80/tcp open  http  [VULNERABLE!]</text>
+  <text x="24" y="106" font-size="7" fill="rgba(0,255,60,0.75)" font-family="Share Tech Mono,monospace">443/tcp open https     nginx/1.24</text>
+  <text x="24" y="120" font-size="7" fill="rgba(0,200,40,0.6)"  font-family="Share Tech Mono,monospace">Scan complete: 1 host up (0.42s)</text>
+  <!-- cursor blink -->
+  <rect x="24" y="129" width="8" height="10" rx="1" fill="rgba(0,255,60,0.8)"/>
+  <!-- shield+lock icon (top right of terminal) -->
+  <path d="M236 20 L256 27 L256 46 Q256 60 236 67 Q216 60 216 46 L216 27 Z" fill="rgba(0,40,10,0.8)" stroke="rgba(0,255,60,0.55)" stroke-width="1"/>
+  <rect x="230" y="40" width="12" height="10" rx="2" fill="rgba(0,60,15,0.9)" stroke="rgba(0,255,60,0.6)" stroke-width="1"/>
+  <path d="M232 40 L232 36 Q232 32 236 32 Q240 32 240 36 L240 40" fill="none" stroke="rgba(0,255,60,0.7)" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="236" cy="45" r="2" fill="rgba(0,255,60,0.8)"/>
+  <!-- AI + HACKER label -->
+  <rect x="18" y="148" width="115" height="16" rx="3" fill="rgba(0,20,6,0.85)" stroke="rgba(0,255,60,0.45)" stroke-width="0.8"/>
+  <text x="75" y="159" font-size="7.5" fill="rgba(0,255,60,0.88)" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="700">CYBERHACKER</text>
+  <rect x="143" y="148" width="115" height="16" rx="3" fill="rgba(0,20,6,0.85)" stroke="rgba(255,200,0,0.45)" stroke-width="0.8"/>
+  <text x="200" y="159" font-size="7.5" fill="rgba(255,200,0,0.85)" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="700">AI GENERATION</text>
+  <text x="138" y="172" font-size="6" fill="rgba(0,200,40,0.55)" text-anchor="middle" font-family="Share Tech Mono,monospace">HAKATON · 25.03.2026</text>
+</svg>`;
+}
+
+/* ══ DATA ══ */
+const BELGI = '+993 63 53 11 10';
+
+const events = [
+  {
+    num:'01', isAlt:true,
+    title:'EMELI AŇ SAPAGY',
+    sub:'24.03.2026 · Mugallym: Orazämmedowa Sülgünjemal',
+    art: artAI,
+    stats:[{v:'24.03',l:'SENE'},{v:'GÖNI',l:'DEMO'},{v:'🤖',l:'AI'}],
+    rules:[
+      'Emeli aň näme? — <span class="hl">ChatGPT, Gemini, Copilot</span> ulgamlarynyň işleýiş düzgüni.',
+      '<strong>Newron ulgamlar</strong> we maşyn öwrenmeginiň esaslary — görsel düşündiriş.',
+      'Hünärmenler bilen <strong>emeli aň ulanyş mysallaryny</strong> göni görkezme arkaly öwrenmek.',
+      'Talyplara <span class="hl">öz ýönekeý emeli aň modelini</span> döretmäge mümkinçilik.',
+      '<strong>Kiberhowpsyzlykda emeli aň:</strong> howplary anyklamak we gorag.',
+      'Sapak soňunda gatnaşyjylara <strong>şahadatnama</strong> gowşurylar.',
+    ],
+    reg:[
+      'Sapak <span class="hl">MUGT</span> — ähli höwesjeňlere açyk.',
+      'Öňki bilim gerek däl — <strong>başlangyç derejeden</strong> başlanýar.',
+      'Noutbugyňy getirseňiz has gowy, ýöne <strong>hökman däl.</strong>',
+      '<strong>Sene:</strong> 24.03.2026',
+      '<strong>Mugallym:</strong> Orazämmedowa Sülgünjemal',
+    ]
+  },
+  {
+    num:'02', isAlt:false,
+    title:'AI-GENERATION CYBERHACKER 2026',
+    sub:'25.03.2026 · Mugallym: Çeper Myradowna',
+    art: artHACKER,
+    stats:[{v:'25.03',l:'SENE'},{v:'HAKATON',l:'FORMAT'},{v:'🧠',l:'BILIM'}],
+    rules:[
+      'Bäsleşik <strong>3 tapgyrdan</strong> ybarat: Tizlik → Toparlaýyn → Jemleýji.',
+      'Soraglar: <span class="hl">kiberhowpsyzlyk, IT, programmirleme</span> we umumy bilim ugurlaryndan.',
+      'Her soralyň öz <strong>wagt çägi</strong> bar — tiz jogap goşmaça bal getirýär.',
+      '<strong>Toparlaýyn tapgyrda</strong> her topara 5 adam gatnaşyp biler.',
+      'Jemleýjide iň köp bal gazanan <strong>3 oýunçy</strong> sylaglanar.',
+      'Bäsleşik <strong>ekranda göni</strong> görkezilýär — tomaşa etmek mugt!',
+    ],
+    reg:[
+      'Gatnaşmak <span class="hl">MUGT</span> — ähli talyplar üçin açyk.',
+      '<strong>Öňünden bellige alynmak</strong> hökman däl — ýerinde hem gatnaşyp bolýar.',
+      '<strong>Sene:</strong> 25.03.2026',
+      '<strong>Mugallym:</strong> Çeper Myradowna',
+    ]
+  },
+  {
+    num:'03', isAlt:false,
+    title:'KIBERTEH. SERGISI WE MUGT HYZMAT',
+    sub:'26.03.2026 · Mugallym: Arifa Mamedowa',
+    art: artTech,
+    stats:[{v:'26.03',l:'SENE'},{v:'MUGT',l:'GIRIŞ'},{v:'🔬',l:'TÄZELIK'}],
+    rules:[
+      'Sergide <strong>kiberhowpsyzlyk enjamlary,</strong> serwer ulgamlary we emeli aň enjamlar görkezilýär.',
+      '<strong>Mugt kompýuter diagnostikasy</strong> we noutbuk bejeriş hem şu günde geçirilýär.',
+      'Hünärmenler <span class="hl">göni görkezme</span> görnüşinde täze tehnologiýalary tanadýar.',
+      '<strong>Wirtual hakykat, emeli aň</strong> we akylly enjamlar bilen tanyşyp bolýar.',
+      'Taslama hödürlemek isleýänler <strong>öňünden bellige alynmaly.</strong>',
+      'Iň gowy taslamalar <strong>aýratyn sylaglanar.</strong>',
+      'Her myhmana <strong>mugt maglumatlyk paket</strong> gowşurylar.',
+    ],
+    reg:[
+      'Sergi we hyzmat <span class="hl">MUGT</span> — ähli talyplara açyk.',
+      'Kompýuter diagnostikasy, wirusdan arassalamak, tizlik sazlanmasy.',
+      'Öz taslamaňy ýa-da enjamyňy <strong>hödürlemek mümkin.</strong>',
+      '<strong>Sene:</strong> 26.03.2026',
+      '<strong>Mugallym:</strong> Arifa Mamedowa',
+    ]
+  },
+  {
+    num:'04', isAlt:true,
+    title:'GÖÇME OKUW SAPAGY',
+    sub:'26.03.2026 · Mugallym: Çeper Myradowna',
+    art: artTEJRIBE,
+    stats:[{v:'25',l:'TALYP'},{v:'26.03',l:'SENE'},{v:'🏟',l:'OLIMPIÝA'}],
+    rules:[
+      '25 talyp <span class="hl">Aşgabat şäheriniň häkimliginiň</span> Olimpiýa şäherjigini dolandyryş müdirligine tejribe sapaga alnyp gidilýär.',
+      'Talyplara <strong>döwrebap sport desgalarynyň</strong> we olaryň maglumat ulgamlarynyň işleýşi bilen tanyşmak mümkinçiligi döredilýär.',
+      'Tejribe sapakda <strong>kiberhowpsyzlyk ulgamlary</strong> we sanly dolandyryş ulgamlary öwrenilýär.',
+      'Gatnaşyjylar tejribeli hünärmenler bilen <strong>göni söhbetdeşlik</strong> geçirerler.',
+    ],
+    reg:[
+      'Tejribe sapak <span class="hl">25 talyp</span> üçin niýetlenendir.',
+      'Gatnaşmak üçin öňünden <strong>bellige alynmak hökmandyr.</strong>',
+      '<strong>Sene:</strong> 26.03.2026',
+      '<strong>Mugallym:</strong> Çeper Myradowna',
+    ]
+  },
+  {
+    num:'05', isAlt:true,
+    title:'MINE-GAME BÄSLEŞIGI',
+    sub:'27.03.2026 · Mugallym: Çeper Myradowna',
+    art: artQuiz,
+    stats:[{v:'3',l:'ADAM/TOP.'},{v:'3',l:'UGUR'},{v:'🎮',l:'OÝUN'}],
+    rules:[
+      'Sorag-jogap oýun görnüşinde geçirilýär — her topardan <span class="hl">3 talyp</span> gatnaşýar.',
+      'Soraglar <strong>3 ugurdan</strong> düzülýär: Programmirleme, Tor ulgamy, Logiki soraglar.',
+      'Her topara soraglar gezekleşip berilýär — dogry jogap üçin bal gazanylýar.',
+      'Iň köp bal gazanan topar <strong>ýeňiji</strong> diýlip yglan edilýär.',
+      'Ýeňijilere <strong>baýraklar</strong> hem-de okuwda <span class="hl">ýenilikler döredilýär.</span>',
+    ],
+    reg:[
+      'Gatnaşmak <span class="hl">MUGT</span> — ähli talyplar üçin açyk.',
+      'Her topardan <strong>3 talyp</strong> gatnaşmaly.',
+      '<strong>Sene:</strong> 27.03.2026',
+      '<strong>Mugallym:</strong> Çeper Myradowna',
+    ]
+  },
+  {
+    num:'06', isAlt:false, belgi:'+993 62 12 08 16',
+    title:'KIBERSPORT BÄSLEŞIGI',
+    sub:'CS:GO we PES Futbol · 28.03.2026',
+    art: artKIBERSPORT,
+    stats:[{v:'28.03',l:'SENE'},{v:'2',l:'OÝUN'},{v:'🎮',l:'ESPORT'}],
+    rules:[
+      '<strong>CS:GO Esport turniri:</strong> her fakultetden 6 adam (5 esasy + 1 ätiýaçlyk), 5 garşy 5 formatda.',
+      '<strong>PES Futbol turniri:</strong> her fakultetden 3 adam, 1 garşy 1 formatda, PS5-de geçirilýär.',
+      'CS:GO kartalary: <strong>Dust II, Mirage, Inferno</strong> — topar ylalaşygy esasynda.',
+      'PES: her duşuşyk <strong>2 döwür × 6 minut,</strong> deňlik halynda penalti urgusy.',
+      'Oýunçylar öz <span class="hl">klawiaturasyny, syçanyny we gulaklygyny</span> getirip bilýärler.',
+      'Bäsleşigiň <strong>ýeňijileri</strong> sylaglanar.',
+    ],
+    reg:[
+      'Gatnaşmak <span class="hl">MUGT</span> — öňünden bellige alynmaly, ýerler çäkli.',
+      'CS:GO üçin topar adyny we düzümini bellige alynanda kesgitlemeli.',
+      'PES üçin adyňy we <strong>fakultetiňi</strong> aýdyp jaň ediň.',
+      '<strong>Sene:</strong> 28.03.2026',
+      '<strong>Mugallymlar:</strong> Muhammetmyrat Berdýew, Mamet Annaýew',
+      '<strong>Habarlaşmak:</strong> +993 61 44 88 55 · +993 65 71 43 89',
+    ]
+  }
+];
+
+
+/* ══ BUILD PANELS ══ */
+function buildPanels(){
+  const g = document.getElementById('pg');
+  events.forEach((ev,i)=>{
+    const d = document.createElement('div');
+    d.className = 'panel' + (ev.isAlt ? ' alt' : '');
+    d.onclick = ()=> openModal(i);
+    d.innerHTML = `
+      <div class="panel-num">0${i+1}</div>
+      <div class="panel-art">
+        ${ev.art()}
+        <div class="tap-h">◈ GIŇIŞLEÝIN MAGLUMAT ◈</div>
+        <div class="panel-lbl">${ev.title}</div>
+      </div>`;
+    g.appendChild(d);
+  });
+}
+
+/* ══ MODAL ══ */
+function openModal(i){
+  const ev  = events[i];
+  const box = document.getElementById('mbox');
+  box.className = 'mbox' + (ev.isAlt ? ' alt' : '');
+
+  const art = document.getElementById('mArt');
+  const old = art.querySelector('svg');
+  if(old) old.remove();
+  art.insertAdjacentHTML('afterbegin', ev.art().replace('viewBox="0 0 276 175"','viewBox="0 0 276 148" preserveAspectRatio="xMidYMid slice"').replace('height="175"','height="148"'));
+
+  document.getElementById('mN').textContent = '◈ ÇÄRE ' + ev.num;
+  document.getElementById('mT').textContent = ev.title;
+  document.getElementById('mS').textContent = ev.sub;
+
+  const NOMER = ev.belgi || BELGI;
+  const pc = ev.isAlt ? '#ff6a00' : '#00d4ff';
+
+  let h = `<div class="m-stats">${ev.stats.map(s=>`<div class="m-stat"><div class="m-sv">${s.v}</div><div class="m-sl">${s.l}</div></div>`).join('')}</div>`;
+  h += `<div class="m-card"><div class="m-ct">◈ DÜZGÜNLER WE MAZMUN</div>`;
+  ev.rules.forEach(r=>{ h+=`<div class="m-row"><div class="m-dot"></div><div class="m-txt">${r}</div></div>`; });
+  h += `</div><div class="m-card"><div class="m-ct">◈ BELLIGE ALYŞ ŞERTLERI</div>`;
+  ev.reg.forEach(r=>{ h+=`<div class="m-row"><div class="m-dot"></div><div class="m-txt">${r}</div></div>`; });
+  h += `</div>
+  <div class="m-contact">
+    <div class="mc-ico">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M3 3 Q3 1.5 4.5 1.5 L7 1.5 Q8 1.5 8.2 3 L9 7 Q9.1 8.2 7.5 8.9 L6.4 9.8 Q8.2 13.3 11 15.1 L12 14 Q12.8 12.6 14 12.8 L18 13.8 Q19.2 14 19.2 15.2 L19.2 17.5 Q19.2 18.8 17.8 18.8 Q5 18.8 2 6 Q2 4.5 3 3 Z" fill="none" stroke="${pc}" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <div>
+      <div class="mc-lbl">◈ BELLIGE ALYŞ / HABARLAŞMAK</div>
+      <div class="mc-num" style="font-size:15px;letter-spacing:0">${NOMER}</div>
+      <div class="mc-sub">WhatsApp ýa-da Jaň &nbsp;|&nbsp; 09:00 – 18:00</div>
+    </div>
+  </div>
+  <div class="m-foot">◈ CYBER EDU HEPDELIGI 2026 &nbsp;|&nbsp; KIBERHOWPSYZLYK KAFEDRASY ◈</div>`;
+
+  document.getElementById('mBody').innerHTML = h;
+  document.getElementById('mlov').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  document.getElementById('mlov').classList.remove('on');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+
+/* ── MATRIX RAIN ── */
+(function(){
+  var c = document.getElementById('matrix');
+  if(!c) return;
+  var poster = document.getElementById('poster');
+  c.width  = 900;
+  c.height = (poster ? poster.scrollHeight : 1500) || 1500;
+  var ctx = c.getContext('2d');
+  var SZ = 13;
+  var cols = Math.floor(c.width / SZ);
+  var drops = [];
+  for(var i=0;i<cols;i++) drops[i] = Math.floor(Math.random() * -60);
+  var chars = '01アイウエオ<>{}#?%&ABCDEFabcdef01アイウ'.split('');
+
+  function draw(){
+    ctx.fillStyle = 'rgba(0,3,12,0.1)';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.font = SZ + 'px "Share Tech Mono",monospace';
+    for(var i=0; i<drops.length; i++){
+      var x = i * SZ;
+      var y = drops[i] * SZ;
+      // Bright green head
+      ctx.fillStyle = 'rgba(0,255,60,0.92)';
+      ctx.fillText(chars[Math.floor(Math.random()*chars.length)], x, y);
+      // Trail 1
+      ctx.fillStyle = 'rgba(0,200,45,0.38)';
+      ctx.fillText(chars[Math.floor(Math.random()*chars.length)], x, y - SZ);
+      // Trail 2
+      ctx.fillStyle = 'rgba(0,130,28,0.16)';
+      ctx.fillText(chars[Math.floor(Math.random()*chars.length)], x, y - SZ*3);
+      // Move down
+      drops[i]++;
+      if(y > c.height && Math.random() > 0.965){
+        drops[i] = Math.floor(Math.random() * -25);
+      }
+    }
+  }
+  setInterval(draw, 65);
+})();
+
+buildPanels();
+</script>
+</body>
+</html>
